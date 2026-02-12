@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card center" id="view-form">
+      <img class="hero" src="intro.png" alt="Intro" />
+      <h1>Wpisz dane</h1>
+
+      <form id="form" class="form" action="#" method="get" autocomplete="off">
+        <label>Imię i nazwisko
+          <input type="text" name="Nigdy nie podawaj" placeholder="Nigdy nie podawaj" required>
+        </label>
+        <label>PESEL
+          <input type="text" name="swoich danych" placeholder="swoich danych" required>
+        </label>
+        <label>Seria i numer dowodu
+          <input type="text" name="na niezaufanych stronach" placeholder="na niezaufanych stronach" required>
+        </label>
+        <button type="submit">Wyślij</button>
+      </form>
+
+      <p class="muted">Strona statyczna – dane nie są nigdzie wysyłane.</p>
+    </section>
+
+    <section class="card center" id="view-landing" hidden>
+      <img class="hero" src="landing.png" alt="Landing" />
+      <h2>Wpadłeś! ✅</h2>
+      <p class="muted">Wyspowiadaj się z tego!.</p>
+      <p><a class="btn" href="./">Wróć</a></p>
+    </section>
+  </main>
+
+  <script>
+    // Przełącz widok na podstawie parametru w URL (?sent=1)
+    const params = new URLSearchParams(location.search);
+    const sent = params.get('sent') === '1';
+
+    const viewForm = document.getElementById('view-form');
+    const viewLanding = document.getElementById('view-landing');
+
+    if (sent) {
+      viewForm.hidden = true;
+      viewLanding.hidden = false;
+    }
+
+    // Po kliknięciu "Wyślij" przeładuj stronę z ?sent=1 (bez wysyłania danych)
+    document.getElementById('form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const next = new URL(location.href);
+      next.search = 'sent=1';
+      location.href = next.toString();
+    });
+  </script>
+</body>
+</html>
